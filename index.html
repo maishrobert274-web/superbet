@@ -7,13 +7,55 @@
 <section class="wallet"><div><small>VIRTUAL DEMO BALANCE</small><strong id="balance">KSh 10,000</strong></div><button class="credits" id="credits">+ Demo credits</button></section>
 <section class="panel"><div class="panelhead"><span>✦ CRASH GAME</span><span class="live" id="state">● READY</span></div><div class="arena"><svg class="graph" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#8edc55"/><stop offset="1" stop-color="#e0ff9b"/></linearGradient></defs><polyline id="line" points="0,86 100,86" fill="none" stroke="url(#g)" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg><div class="readout"><small id="caption">NEXT ROUND</small><span class="mult" id="mult">1.00x</span><p id="sub">Ready when you are</p></div></div><div class="controls"><div class="stakebox"><label for="stake">DEMO STAKE · KSH</label><div class="stakeinput"><span>KSh</span><input id="stake" type="number" min="1" max="10000" step="1" value="100"></div></div><button class="play" id="play">▶ START DEMO</button></div><div class="msg" id="msg">Demo credits have no cash value. Try a practice round.</div></section>
 <section class="panel history"><h2>RECENT ROUNDS</h2><div class="chips" id="history"><span class="chip">2.41x</span><span class="chip">1.18x</span><span class="chip">4.76x</span><span class="chip">1.63x</span><span class="chip">3.12x</span></div></section>
-<section class="info"><h2>HOW TO PLAY</h2><p>1. Choose a virtual stake from your demo balance.</p><p>2. Start a round and watch the multiplier climb.</p><p>3. Press CASH OUT before the simulated crash to collect demo winnings. If the round crashes first, the demo stake is lost.</p></section>
+<section class="info"><h2>97% THEORETICAL RTP · 3% HOUSE EDGE</h2><p>Across a very large number of demo rounds, the theoretical return is 97% of virtual stakes. This is a long-run mathematical average, not a promise that any player or session will win.</p><p>Approximate chance the crash point reaches 2x: 48.5%; 5x: 19.4%; 10x: 9.7%. Actual outcomes vary randomly.</p></section><section class="info"><h2>HOW TO PLAY</h2><p>1. Choose a virtual stake from your demo balance.</p><p>2. Start a round and watch the multiplier climb.</p><p>3. Press CASH OUT before the simulated crash to collect demo winnings. If the round crashes first, the demo stake is lost.</p></section>
 <footer class="foot">18+ only · Demo game · Virtual credits have no cash value<br>SUPERBET PREVIEW · Not connected to real-money wagering</footer></div><nav class="nav"><span>⌂ Home</span><b>◉ Crash</b><span>◷ History</span><span>♙ Account</span></nav>
 <script>
-const $=id=>document.getElementById(id);let balance=10000,phase='ready',mult=1,stake=100,crashAt=2.4,tick=null,started=0,rounds=[2.41,1.18,4.76,1.63,3.12];
-const fmt=n=>n.toLocaleString('en-KE',{maximumFractionDigits:2});
-function draw(){ $('balance').textContent='KSh '+fmt(balance);$('mult').textContent=mult.toFixed(2)+'x';$('history').innerHTML=rounds.slice(0,8).map(x=>'<span class="chip">'+x.toFixed(2)+'x</span>').join(''); }
-function finish(cashed){clearInterval(tick);tick=null;phase=cashed?'cashed':'crashed';if(cashed){let payout=stake*mult;balance+=payout;$('caption').textContent='YOU CASHED OUT';$('sub').textContent='Demo payout KSh '+fmt(payout);$('msg').textContent='Nice timing! Your virtual payout was added to the demo balance.';}else{$('caption').textContent='ROUND CRASHED';$('sub').textContent='Better luck next round';$('msg').textContent='The round crashed at '+crashAt.toFixed(2)+'x. Your demo stake was used.';}rounds.unshift(cashed?mult:crashAt);rounds=rounds.slice(0,12);$('state').textContent=cashed?'✓ CASHED OUT':'● CRASHED';$('play').textContent='↻ PLAY AGAIN';$('play').classList.remove('cash');$('line').setAttribute('points','0,86 20,79 40,67 60,49 80,27 100,8');draw();}
-function start(){if(phase==='running'){let payout=stake*mult;finish(true);return;}if(phase!=='ready'){phase='ready';mult=1;$('caption').textContent='NEXT ROUND';$('sub').textContent='Ready when you are';$('state').textContent='● READY';$('msg').textContent='Choose your demo stake and start another round.';$('play').textContent='▶ START DEMO';$('line').setAttribute('points','0,86 100,86');draw();return;}stake=Number($('stake').value);if(!Number.isFinite(stake)||stake<1||stake>balance){$('msg').textContent='Enter a valid stake between KSh 1 and your available demo balance.';return;}balance-=stake;phase='running';mult=1;crashAt=Math.max(1.05,Math.min(15,1+(-Math.log(Math.max(.0001,Math.random()))*1.65)));started=Date.now();$('play').textContent='CASH OUT · KSh '+fmt(stake);$('play').classList.add('cash');$('state').textContent='● ROUND LIVE';$('caption').textContent='CURRENT MULTIPLIER';$('sub').textContent='Cash out before the crash';$('msg').textContent='Round in progress — tap CASH OUT to secure demo winnings.';draw();tick=setInterval(()=>{let sec=(Date.now()-started)/1000;mult=Math.exp(sec*.36);$('mult').textContent=mult.toFixed(2)+'x';$('play').textContent='CASH OUT · KSh '+fmt(stake*mult);let pts=Array.from({length:Math.max(2,Math.min(24,Math.floor(sec*5)+2))},(_,i)=>{let x=i/23*100,y=86-(Math.exp((i/23)*Math.min(4,sec*.36*3))-1)*16;return x+','+Math.max(5,y)}).join(' ');$('line').setAttribute('points',pts);if(mult>=crashAt)finish(false);},70);}
-$('play').addEventListener('click',start);$('credits').addEventListener('click',()=>{if(phase==='running')return;$('msg').textContent='Demo credit top-up is simulated: +KSh 1,000 virtual credits.';balance+=1000;draw();});$('stake').addEventListener('input',()=>{if(phase==='running')$('stake').value=stake;});draw();
+const API='https://superbet-game-api.maishrobert274.workers.dev';
+const PLAYER='demo-player';
+const $=id=>document.getElementById(id);
+let balance=10000,phase='ready',mult=1,stake=100,activeBet=false,roundId=null,lastRound=null,poll=null;
+const fmt=n=>Number(n||0).toLocaleString('en-KE',{maximumFractionDigits:2});
+async function api(path,body){const r=await fetch(API+path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{});const d=await r.json();if(!r.ok)throw new Error(d.error||'Game service unavailable');return d;}
+function setMessage(s){$('msg').textContent=s;}
+function renderHistory(items){if(!Array.isArray(items)||!items.length)return;$('history').innerHTML=items.slice(0,8).map(x=>'<span class="chip">'+Number(x.crash_at||1).toFixed(2)+'x</span>').join('');}
+function draw(){ $('balance').textContent='KSh '+fmt(balance);$('mult').textContent=mult.toFixed(2)+'x';}
+async function sync(){
+ try{
+  const [s,r]=await Promise.all([api('/api/state?playerId='+PLAYER),api('/api/round/current')]);
+  balance=s.balance;renderHistory(s.history);roundId=r.roundId;
+  if(r.status==='betting'){
+   if(activeBet){phase='waiting';$('state').textContent='● BET ACCEPTED';$('caption').textContent='NEXT ROUND';$('sub').textContent='Round starts shortly';$('play').disabled=true;$('play').textContent='BET ACCEPTED';}
+   else{phase='ready';$('state').textContent='● BETTING OPEN';$('caption').textContent='NEXT ROUND';$('sub').textContent='Place your demo bet';$('play').disabled=false;$('play').textContent='▶ PLACE DEMO BET';}
+   mult=1;
+  }else if(r.status==='running'){
+   mult=Number(r.multiplier||1);
+   const my=s.bets.find(b=>b.round_id===r.roundId&&b.status==='active');
+   if(my){activeBet=true;phase='running';stake=my.stake;$('play').disabled=false;$('play').textContent='CASH OUT · KSh '+fmt(stake*mult);$('play').classList.add('cash');$('state').textContent='● ROUND LIVE';$('caption').textContent='CURRENT MULTIPLIER';$('sub').textContent='Cash out before the crash';}
+   else{phase='spectating';$('play').disabled=true;$('play').textContent='ROUND IN PROGRESS';$('play').classList.remove('cash');$('state').textContent='● ROUND LIVE';$('caption').textContent='CURRENT MULTIPLIER';$('sub').textContent='Wait for the next round';}
+  }else if(r.status==='crashed'){
+   mult=Number(r.crashMultiplier||r.multiplier||1);phase='crashed';activeBet=false;$('play').disabled=false;$('play').classList.remove('cash');$('play').textContent='↻ NEXT ROUND';$('state').textContent='● CRASHED';$('caption').textContent='ROUND CRASHED';$('sub').textContent='Crashed at '+mult.toFixed(2)+'x';
+  }
+  if(phase!=='running')$('line').setAttribute('points','0,86 100,86');
+  draw();
+ }catch(e){$('state').textContent='● RECONNECTING';setMessage(e.message+' — retrying automatically.');}
+}
+async function start(){
+ $('play').disabled=true;
+ try{
+  if(phase==='running'&&activeBet){
+   const out=await api('/api/cashout',{playerId:PLAYER});
+   balance=out.balance;activeBet=false;phase='cashed';$('caption').textContent='YOU CASHED OUT';$('sub').textContent='Demo payout KSh '+fmt(out.payout);$('state').textContent='✓ CASHED OUT';$('play').classList.remove('cash');$('play').textContent='WAIT FOR NEXT ROUND';setMessage('Demo payout credited: KSh '+fmt(out.payout)+'.');draw();return;
+  }
+  if(phase==='crashed'||phase==='cashed'){setMessage('Waiting for the next round to open.');return;}
+  stake=Number($('stake').value);
+  if(!Number.isFinite(stake)||stake<1||stake>10000||stake>balance){setMessage('Enter a stake from KSh 1 to KSh 10,000 within your demo balance.');return;}
+  const out=await api('/api/bet',{playerId:PLAYER,amount:stake});
+  balance=out.balance;activeBet=true;roundId=out.roundId;phase='waiting';$('state').textContent='● BET ACCEPTED';$('caption').textContent='BET ACCEPTED';$('sub').textContent='Round starts in a few seconds';$('play').textContent='BET ACCEPTED';$('play').classList.remove('cash');setMessage('Your KSh '+fmt(stake)+' demo bet is accepted for round '+out.roundId+'.');draw();
+ }catch(e){setMessage(e.message);}finally{$('play').disabled=false;sync();}
+}
+$('play').addEventListener('click',start);
+$('credits').addEventListener('click',async()=>{if(phase==='running'||activeBet){setMessage('Wait until your active round is finished before adding demo credits.');return;}try{const d=await api('/api/demo/topup',{playerId:PLAYER,amount:1000});balance=d.balance;draw();setMessage('KSh 1,000 virtual demo credits added. No cash value.');}catch(e){setMessage(e.message);}});
+$('stake').addEventListener('input',()=>{if(activeBet)$('stake').value=stake;});
+$('line').setAttribute('points','0,86 100,86');
+sync();poll=setInterval(sync,250);
 </script></body></html>
