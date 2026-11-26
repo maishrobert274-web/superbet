@@ -37,7 +37,7 @@ body{min-height:100svh}
 .stakeinput{height:54px}
 .play{min-height:52px;font-size:16px}
 .msg{display:none!important}
-</style></head><body><div class="wrap"><header class="top"><div class="brand">SUPERBET</div></header>
+body.logged-in .auth{display:none!important}body.logged-in .panel:not(.auth){display:block!important}body.logged-in .wallet{display:flex!important}body.logged-in .intro{display:block!important}body.logged-in .top .demo{display:block!important}</style></head><body><div class="wrap"><header class="top"><div class="brand">SUPERBET</div></header>
 <section class="intro"><div class="eyebrow">CRASH ARENA · PRACTICE</div><h1>Beat the <span>crash.</span></h1><p>Watch the multiplier rise. Cash out before the round ends.</p></section>
 <section class="panel auth" id="phone-auth">
 <h2 class="welcome-title">WELCOME TO SUPERBET</h2><p class="welcome-copy">Sign in or create a new player account to continue.</p>
@@ -50,7 +50,7 @@ body{min-height:100svh}
 <footer class="foot">18+ only · Demo game · Virtual credits have no cash value<br>SUPERBET PREVIEW · Not connected to real-money wagering</footer></div><nav class="nav"><span>⌂ Home</span><b>◉ Crash</b><span>◷ History</span><span>♙ Account</span></nav>
 <script>
 const API='https://superbet-game-api.maishrobert274.workers.dev';
-const PLAYER='demo-player';\nlet verifiedPhone=null,verificationToken=null;\nfunction authHeaders(){const t=sessionStorage.getItem('superbet_session');return t?{authorization:'Bearer '+t}:{ };}\nfunction enterGame(){const a=$('phone-auth');if(a)a.style.display='none';document.querySelector('.wallet').style.display='flex';document.querySelector('.panel:not(.auth)').style.display='block';document.querySelector('.intro').style.display='block';}
+const PLAYER='demo-player';\nlet verifiedPhone=null,verificationToken=null;\nfunction authHeaders(){const t=sessionStorage.getItem('superbet_session');return t?{authorization:'Bearer '+t}:{ };}\nfunction enterGame(){document.body.classList.add('logged-in');}
 const $=id=>document.getElementById(id);
 let balance=10000,phase='ready',mult=1,stake=100,activeBet=false,roundId=null,lastRound=null,poll=null;
 const fmt=n=>Number(n||0).toLocaleString('en-KE',{maximumFractionDigits:2});
