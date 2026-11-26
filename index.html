@@ -37,17 +37,72 @@ body{min-height:100svh}
 .stakeinput{height:54px}
 .play{min-height:52px;font-size:16px}
 .msg{display:none!important}
-body.logged-in .auth{display:none!important}body.logged-in .panel:not(.auth){display:block!important}body.logged-in .wallet{display:flex!important}body.logged-in .intro{display:block!important}body.logged-in .top .demo{display:block!important}</style></head><body><div class="wrap"><header class="top"><div class="brand">SUPERBET</div></header>
+body.logged-in .auth{display:none!important}body.logged-in .panel:not(.auth){display:block!important}body.logged-in .wallet{display:flex!important}body.logged-in .intro{display:block!important}body.logged-in .top .demo{display:block!important}
+/* SUPERBET Aviator mobile layout inspired by the supplied reference */
+:root{--bg:#151f2b;--panel:#191a1c;--line:#292b2e;--muted:#a5a8ad;--lime:#25ad08;--white:#f4f4f4}
+body{display:block!important;min-height:100svh;background:#151f2b!important;color:#f4f4f4}
+.wrap{max-width:680px!important;width:100%;padding:0 12px 24px!important;margin:0 auto}
+.top{height:70px;justify-content:space-between!important;border:0;padding:0 5px}
+.top .brand{font-size:24px!important;color:#fff!important;letter-spacing:1px!important}
+.top .demo{display:none!important}
+.intro{display:none!important}
+.walletbar{display:flex;align-items:center;justify-content:flex-end;gap:12px;background:#1b1c1e;padding:16px 18px;margin:10px 0 0;border-bottom:1px solid #303236}
+.walletbar strong{font-size:23px;color:#20b30a;font-weight:900}
+.walletbar span{font-size:13px;color:#b8bbc0}
+.menu-dot{font-size:24px;color:#92969c;margin-left:8px}
+.recent-strip{height:54px;background:#202124;display:flex;align-items:center;gap:18px;padding:0 18px;overflow:hidden;white-space:nowrap;color:#42b4ff;font-size:15px}
+.recent-strip .hot{color:#a76aff}
+.game-panel{margin:0!important;border:0!important;border-radius:0 0 24px 24px!important;background:#111!important;overflow:hidden}
+.panelhead{display:none!important}
+.arena{height:390px!important;background:repeating-conic-gradient(from 0deg at 0% 100%,#090909 0deg 8deg,#141414 8deg 16deg)!important;border-radius:0 0 26px 26px;border:1px solid #292929}
+.arena:before{display:none}
+.graph{display:none!important}
+.readout small{display:block;color:#fff!important;font-size:19px!important;letter-spacing:0!important;font-weight:500!important}
+.mult{font-size:clamp(64px,16vw,112px)!important;color:#df0028!important}
+.readout p{color:#d1d1d1!important;font-size:14px!important}
+.readout:before{content:"FUN MODE";display:block;position:absolute;top:-115px;left:50%;transform:translateX(-50%);width:min(90vw,610px);background:#bd7900;border:1px solid #e5a52c;border-radius:30px 30px 0 0;padding:7px;color:#fff;font-size:17px;font-weight:900}
+.readout{margin-top:12px}
+.controls{display:flex!important;flex-direction:column;gap:10px!important;padding:10px 0 0!important;background:transparent!important}
+.bet-card{background:#1d1e20;border-radius:27px;padding:14px;display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.2fr);gap:12px;align-items:center}
+.bet-left{min-width:0}
+.bet-switch{height:46px;border-radius:28px;background:#121315;display:flex;align-items:center;justify-content:space-around;margin-bottom:14px;font-size:14px;color:#aeb0b4}
+.bet-switch b{background:#303135;border-radius:25px;padding:9px 26px;color:#fff;font-weight:500}
+.stakeinput{height:48px!important;border-radius:30px!important;background:#111214!important;border:0!important;gap:8px!important}
+.stakeinput span{font-size:20px}
+.stakeinput input{font-size:19px;text-align:center}
+.bet-adjust{display:flex;gap:7px;margin-top:7px}
+.bet-adjust button{border:0;background:#151618;color:#aaa;border-radius:24px;min-width:0;flex:1;height:39px;font-size:17px}
+.play{height:138px!important;min-height:138px!important;border-radius:20px!important;background:#20ad05!important;color:white!important;border:2px solid #70d65c!important;font-size:31px!important;font-weight:500!important;letter-spacing:0!important;line-height:1.25!important;white-space:pre-line}
+.play.cash{background:#d28a09!important;border-color:#f2bd45!important}
+.msg{display:none!important}
+.history{display:block!important;margin:12px 0 0!important;padding:14px!important;background:#1d1e20!important;border:0!important;border-radius:26px!important}
+.history h2{display:none}
+.history-tabs{display:flex;justify-content:space-around;background:#111214;border-radius:28px;padding:10px 4px;color:#aeb0b4;font-size:14px}
+.history-tabs b{background:#303135;border-radius:22px;padding:8px 28px;color:#fff;font-weight:500}
+.history .chips{margin-top:12px}
+.chip{background:#171819!important;border:0!important;border-radius:22px!important;color:#ddd!important}
+.info,.foot,.nav{display:none!important}
+.bottom-tabs{display:flex;justify-content:space-around;background:#1b1c1e;border-radius:26px;margin:12px 0 0;padding:16px 5px;color:#aeb0b4;font-size:13px}
+.bottom-tabs b{color:#fff}
+body.logged-in .walletbar,body.logged-in .recent-strip,body.logged-in .game-panel,body.logged-in .history,body.logged-in .bottom-tabs{display:flex!important}
+body.logged-in .game-panel{display:block!important}
+body:not(.logged-in) .walletbar,body:not(.logged-in) .recent-strip,body:not(.logged-in) .game-panel,body:not(.logged-in) .history,body:not(.logged-in) .bottom-tabs{display:none!important}
+body.logged-in .auth{display:none!important}
+@media(max-width:390px){.arena{height:350px!important}.bet-card{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);padding:10px;gap:8px}.play{font-size:26px!important;height:128px!important;min-height:128px!important}.bet-switch b{padding:8px 18px}}
+</style></head><body><div class="wrap"><header class="top"><div class="brand">SUPERBET</div><span style="color:#9da3aa">‹ &nbsp; Crash</span></header><div class="walletbar"><strong id="balance-top">10,000.00</strong><span>KES</span><span class="menu-dot">☰</span></div><div class="recent-strip" id="recent-strip"><span>1.77x</span><span>1.16x</span><span class="hot">6.27x</span><span>1.91x</span><span>1.14x</span><span>1.30x</span><span>1.50x</span></div>
 <section class="intro"><div class="eyebrow">CRASH ARENA · PRACTICE</div><h1>Beat the <span>crash.</span></h1><p>Watch the multiplier rise. Cash out before the round ends.</p></section>
 <section class="panel auth" id="phone-auth">
 <h2 class="welcome-title">WELCOME TO SUPERBET</h2><p class="welcome-copy">Sign in or create a new player account to continue.</p>
 <div class="auth-tabs"><button type="button" class="auth-tab active" id="tab-register">NEW ACCOUNT</button><button type="button" class="auth-tab" id="tab-login">LOGIN</button></div>
 <div id="register-view"><h2>CREATE ACCOUNT</h2><p>Verify your Kenyan mobile number to begin registration.</p><p>Kenya numbers only. Sandbox verification messages appear in the Africa’s Talking simulator.</p><label for="auth-phone">PHONE NUMBER (+254)</label><div class="authrow"><input id="auth-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+2547XXXXXXXX" maxlength="13"><button class="authbtn" id="otp-send">SEND OTP</button></div><label for="auth-code">SIX-DIGIT VERIFICATION CODE</label><div class="authrow"><input id="auth-code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="000000" maxlength="6"><button class="authbtn secondary" id="otp-verify">VERIFY</button></div><label for="register-password">CREATE PASSWORD</label><input id="register-password" type="password" autocomplete="new-password" placeholder="At least 10 characters"><button type="button" class="authbtn login-submit" id="register-submit">CREATE ACCOUNT</button><div class="authstatus" id="otp-status" aria-live="polite">Phone verification not yet completed.</div></div>
 <div id="login-view" hidden><h2>PLAYER LOGIN</h2><label for="login-phone">PHONE NUMBER (+254)</label><input id="login-phone" type="tel" inputmode="tel" placeholder="+2547XXXXXXXX" maxlength="13"><label for="login-password">PASSWORD</label><input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password"><button type="button" class="authbtn login-submit" id="login-submit">LOGIN</button><div class="authstatus" id="login-status" aria-live="polite">Login will be enabled when secure account authentication is connected.</div></div></section><section class="wallet"><div><small>VIRTUAL DEMO BALANCE</small><strong id="balance">KSh 10,000</strong></div><button class="credits" id="credits">+ Demo credits</button></section>
-<section class="panel"><div class="panelhead"><span>AVIATOR</span><span class="live" id="state">● READY</span></div><div class="arena"><svg class="graph" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#8edc55"/><stop offset="1" stop-color="#e0ff9b"/></linearGradient></defs><polyline id="line" points="0,86 100,86" fill="none" stroke="url(#g)" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg><div class="readout"><small id="caption">NEXT ROUND</small><span class="mult" id="mult">1.00x</span><p id="sub">Ready when you are</p></div></div><div class="controls"><div class="stakebox"><label for="stake">STAKE</label><div class="stakeinput"><span>KSh</span><input id="stake" type="number" min="1" max="10000" step="1" value="100"></div></div><button class="play" id="play">PLAY</button></div><div class="msg" id="msg">Demo credits have no cash value. Try a practice round.</div></section>
-<section class="panel history"><h2>RECENT ROUNDS</h2><div class="chips" id="history"><span class="chip">2.41x</span><span class="chip">1.18x</span><span class="chip">4.76x</span><span class="chip">1.63x</span><span class="chip">3.12x</span></div></section>
+<section class="panel game-panel"><div class="panelhead"><span>SUPERBET CRASH</span><span class="live" id="state">● READY</span></div><div class="arena"><svg class="graph" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#8edc55"/><stop offset="1" stop-color="#e0ff9b"/></linearGradient></defs><polyline id="line" points="0,86 100,86" fill="none" stroke="url(#g)" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg><div class="readout"><small id="caption">NEXT ROUND</small><span class="mult" id="mult">1.00x</span><p id="sub">Ready when you are</p></div></div><div class="controls">
+<div class="bet-card"><div class="bet-left"><div class="bet-switch"><b>Bet</b><span>Auto</span></div><div class="stakeinput"><button type="button" class="step" data-target="stake" data-delta="-10">−</button><input id="stake" type="number" min="1" max="10000" step="1" value="10"><button type="button" class="step" data-target="stake" data-delta="10">+</button></div><div class="bet-adjust"><button data-set="100" data-target="stake">100</button><button data-set="200" data-target="stake">200</button></div><div class="bet-adjust"><button data-set="500" data-target="stake">500</button><button data-set="10000" data-target="stake">10,000</button></div></div><button class="play" id="play">Bet\n10.00 KES</button></div>
+<div class="bet-card"><div class="bet-left"><div class="bet-switch"><b>Bet</b><span>Auto</span></div><div class="stakeinput"><button type="button" class="step" data-target="stake2" data-delta="-10">−</button><input id="stake2" type="number" min="1" max="10000" step="1" value="10"><button type="button" class="step" data-target="stake2" data-delta="10">+</button></div><div class="bet-adjust"><button data-set="100" data-target="stake2">100</button><button data-set="200" data-target="stake2">200</button></div><div class="bet-adjust"><button data-set="500" data-target="stake2">500</button><button data-set="10000" data-target="stake2">10,000</button></div></div><button class="play" id="play2">Bet\n10.00 KES</button></div>
+</div><div class="msg" id="msg">Demo credits have no cash value. Try a practice round.</div></section>
+<section class="panel history"><div class="history-tabs"><b>All Bets</b><span>Previous</span><span>Top</span></div><h2>RECENT ROUNDS</h2><div class="chips" id="history"><span class="chip">2.41x</span><span class="chip">1.18x</span><span class="chip">4.76x</span><span class="chip">1.63x</span><span class="chip">3.12x</span></div></section>
 <section class="info"><h2>97% THEORETICAL RTP · 3% HOUSE EDGE</h2><p>Across a very large number of demo rounds, the theoretical return is 97% of virtual stakes. This is a long-run mathematical average, not a promise that any player or session will win.</p><p>Approximate chance the crash point reaches 2x: 48.5%; 5x: 19.4%; 10x: 9.7%. Actual outcomes vary randomly.</p></section><section class="info"><h2>HOW TO PLAY</h2><p>1. Choose a virtual stake from your demo balance.</p><p>2. Start a round and watch the multiplier climb.</p><p>3. Press CASH OUT before the simulated crash to collect demo winnings. If the round crashes first, the demo stake is lost.</p></section>
-<footer class="foot">18+ only · Demo game · Virtual credits have no cash value<br>SUPERBET PREVIEW · Not connected to real-money wagering</footer></div><nav class="nav"><span>⌂ Home</span><b>◉ Crash</b><span>◷ History</span><span>♙ Account</span></nav>
+<footer class="foot">18+ only · Demo game · Virtual credits have no cash value<br>SUPERBET PREVIEW · Not connected to real-money wagering</footer></div><div class="bottom-tabs"><span>⌂ Home</span><b>◉ Crash</b><span>◷ History</span><span>♙ Account</span></div>
 <script>
 const API='https://superbet-game-api.maishrobert274.workers.dev';
 const PLAYER='demo-player';
@@ -72,7 +127,7 @@ $('otp-send').addEventListener('click',async()=>{const phone=cleanPhone();if(!/^
 $('otp-verify').addEventListener('click',async()=>{const phone=cleanPhone(),code=$('auth-code').value.trim();if(!/^\+254[17]\d{8}$/.test(phone)||!/^\d{6}$/.test(code)){otpStatus.textContent='Enter a valid +254 phone number and six-digit code.';return;}const btn=$('otp-verify');btn.disabled=true;otpStatus.textContent='Checking code…';try{const d=await api('/api/otp/verify',{phone,code});verifiedPhone=d.phone;verificationToken=d.verificationToken;otpStatus.textContent=d.verified?'Phone verified. Now create a password and tap CREATE ACCOUNT.':'Verification could not be completed.';}catch(e){otpStatus.textContent=e.message;}finally{btn.disabled=false;}});
 
 function renderHistory(items){if(!Array.isArray(items)||!items.length)return;$('history').innerHTML=items.slice(0,8).map(x=>'<span class="chip">'+Number(x.crash_at||1).toFixed(2)+'x</span>').join('');}
-function draw(){ $('balance').textContent='KSh '+fmt(balance);$('mult').textContent=mult.toFixed(2)+'x';}
+function draw(){ $('balance').textContent='KSh '+fmt(balance);$('balance-top').textContent=fmt(balance);$('mult').textContent=mult.toFixed(2)+'x';$('play').textContent=(phase==='running'&&activeBet?'CASH OUT\\nKSh '+fmt(stake*mult):'Bet\\n'+fmt(Number($('stake').value||10))+' KES');$('play2').textContent=(phase==='running'&&activeBet?'CASH OUT\\nKSh '+fmt(stake*mult):'Bet\\n'+fmt(Number($('stake2').value||10))+' KES');}
 async function sync(){
  try{
   const [s,r]=await Promise.all([api('/api/state?playerId='+PLAYER),api('/api/round/current')]);
@@ -107,7 +162,7 @@ async function start(){
   balance=out.balance;activeBet=true;roundId=out.roundId;phase='waiting';$('state').textContent='● BET ACCEPTED';$('caption').textContent='BET ACCEPTED';$('sub').textContent='Round starts in a few seconds';$('play').textContent='BET ACCEPTED';$('play').classList.remove('cash');setMessage('Your KSh '+fmt(stake)+' demo bet is accepted for round '+out.roundId+'.');draw();
  }catch(e){setMessage(e.message);}finally{$('play').disabled=false;sync();}
 }
-$('play').addEventListener('click',start);
+$('play').addEventListener('click',()=>{ $('stake').value=Number($('stake').value||10);start();});$('play2').addEventListener('click',()=>{ $('stake').value=Number($('stake2').value||10);start();});document.querySelectorAll('[data-target][data-delta]').forEach(b=>b.addEventListener('click',()=>{const i=$(b.dataset.target);i.value=Math.max(1,Math.min(10000,Number(i.value||10)+Number(b.dataset.delta)));draw();}));document.querySelectorAll('[data-target][data-set]').forEach(b=>b.addEventListener('click',()=>{$(b.dataset.target).value=b.dataset.set;draw();}));$('stake').addEventListener('input',draw);$('stake2').addEventListener('input',draw);
 $('credits').addEventListener('click',async()=>{if(phase==='running'||activeBet){setMessage('Wait until your active round is finished before adding demo credits.');return;}try{const d=await api('/api/demo/topup',{playerId:PLAYER,amount:1000});balance=d.balance;draw();setMessage('KSh 1,000 virtual demo credits added. No cash value.');}catch(e){setMessage(e.message);}});
 $('stake').addEventListener('input',()=>{if(activeBet)$('stake').value=stake;});
 $('line').setAttribute('points','0,86 100,86');
