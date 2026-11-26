@@ -50,16 +50,22 @@ body.logged-in .auth{display:none!important}body.logged-in .panel:not(.auth){dis
 <footer class="foot">18+ only · Demo game · Virtual credits have no cash value<br>SUPERBET PREVIEW · Not connected to real-money wagering</footer></div><nav class="nav"><span>⌂ Home</span><b>◉ Crash</b><span>◷ History</span><span>♙ Account</span></nav>
 <script>
 const API='https://superbet-game-api.maishrobert274.workers.dev';
-const PLAYER='demo-player';\nlet verifiedPhone=null,verificationToken=null;\nfunction authHeaders(){const t=sessionStorage.getItem('superbet_session');return t?{authorization:'Bearer '+t}:{ };}\nfunction enterGame(){document.body.classList.add('logged-in');}
+const PLAYER='demo-player';
+let verifiedPhone=null,verificationToken=null;
+function authHeaders(){const t=sessionStorage.getItem('superbet_session');return t?{authorization:'Bearer '+t}:{ };}
+function enterGame(){document.body.classList.add('logged-in');}
 const $=id=>document.getElementById(id);
 let balance=10000,phase='ready',mult=1,stake=100,activeBet=false,roundId=null,lastRound=null,poll=null;
 const fmt=n=>Number(n||0).toLocaleString('en-KE',{maximumFractionDigits:2});
 async function api(path,body){const headers={'content-type':'application/json',...authHeaders()};const r=await fetch(API+path,body?{method:'POST',headers,body:JSON.stringify(body)}:{headers});const d=await r.json();if(!r.ok)throw new Error(d.error||'Game service unavailable');return d;}
-function setMessage(s){$('msg').textContent=s;}\nconst otpStatus=$('otp-status');\n
+function setMessage(s){$('msg').textContent=s;}
+const otpStatus=$('otp-status');
+
 const regTab=$('tab-register'),loginTab=$('tab-login');
 regTab.addEventListener('click',()=>{regTab.classList.add('active');loginTab.classList.remove('active');$('register-view').hidden=false;$('login-view').hidden=true;});
 loginTab.addEventListener('click',()=>{loginTab.classList.add('active');regTab.classList.remove('active');$('register-view').hidden=true;$('login-view').hidden=false;});
-$('login-submit').addEventListener('click',async()=>{const phone=$('login-phone').value.trim(),password=$('login-password').value;const status=$('login-status');if(!/^\+254[17]\d{8}$/.test(phone)||!password){status.textContent='Enter your +254 phone number and password.';return;}status.textContent='Signing in…';try{const d=await api('/api/login',{phone,password});sessionStorage.setItem('superbet_session',d.sessionToken);enterGame();status.textContent='Login successful.';sync();}catch(e){status.textContent=e.message;}});\n$('register-submit').addEventListener('click',async()=>{const phone=verifiedPhone,password=$('register-password').value,status=$('otp-status');if(!phone||!verificationToken){status.textContent='Verify your phone number first.';return;}status.textContent='Creating your account…';try{const d=await api('/api/register',{phone,password,verificationToken});sessionStorage.setItem('superbet_session',d.sessionToken);verificationToken=null;enterGame();sync();}catch(e){status.textContent=e.message;}});
+$('login-submit').addEventListener('click',async()=>{const phone=$('login-phone').value.trim(),password=$('login-password').value;const status=$('login-status');if(!/^\+254[17]\d{8}$/.test(phone)||!password){status.textContent='Enter your +254 phone number and password.';return;}status.textContent='Signing in…';try{const d=await api('/api/login',{phone,password});sessionStorage.setItem('superbet_session',d.sessionToken);enterGame();status.textContent='Login successful.';sync();}catch(e){status.textContent=e.message;}});
+$('register-submit').addEventListener('click',async()=>{const phone=verifiedPhone,password=$('register-password').value,status=$('otp-status');if(!phone||!verificationToken){status.textContent='Verify your phone number first.';return;}status.textContent='Creating your account…';try{const d=await api('/api/register',{phone,password,verificationToken});sessionStorage.setItem('superbet_session',d.sessionToken);verificationToken=null;enterGame();sync();}catch(e){status.textContent=e.message;}});
 
 function cleanPhone(){return $('auth-phone').value.trim().replace(/[\s()-]/g,'');}
 $('otp-send').addEventListener('click',async()=>{const phone=cleanPhone();if(!/^\+254[17]\d{8}$/.test(phone)){otpStatus.textContent='Enter a valid Kenyan mobile number, e.g. +254712345678.';return;}const btn=$('otp-send');btn.disabled=true;otpStatus.textContent='Requesting test code…';try{const d=await api('/api/otp/request',{phone});otpStatus.textContent=d.message||'OTP request accepted. Check the simulator inbox.';}catch(e){otpStatus.textContent=e.message;}finally{btn.disabled=false;}});
@@ -105,5 +111,7 @@ $('play').addEventListener('click',start);
 $('credits').addEventListener('click',async()=>{if(phase==='running'||activeBet){setMessage('Wait until your active round is finished before adding demo credits.');return;}try{const d=await api('/api/demo/topup',{playerId:PLAYER,amount:1000});balance=d.balance;draw();setMessage('KSh 1,000 virtual demo credits added. No cash value.');}catch(e){setMessage(e.message);}});
 $('stake').addEventListener('input',()=>{if(activeBet)$('stake').value=stake;});
 $('line').setAttribute('points','0,86 100,86');
-if(sessionStorage.getItem('superbet_session')){api('/api/me').then(()=>{enterGame();sync();}).catch(()=>{sessionStorage.removeItem('superbet_session');});}\nelse{$('phone-auth').style.display='block';}\npoll=setInterval(sync,1000);
+if(sessionStorage.getItem('superbet_session')){api('/api/me').then(()=>{enterGame();sync();}).catch(()=>{sessionStorage.removeItem('superbet_session');});}
+else{$('phone-auth').style.display='block';}
+poll=setInterval(sync,1000);
 </script></body></html>
