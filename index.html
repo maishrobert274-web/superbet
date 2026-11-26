@@ -14,12 +14,21 @@ body{min-height:100svh;display:flex;justify-content:center;align-items:flex-star
 .auth input{font-size:16px}
 .authstatus{font-size:12px;line-height:1.5}
 
-/* Minimal Aviator screen: show only the game and stake controls. */
+
+/* Welcome screen with registration and login choices */
+.intro,.wallet,.panel:not(.auth),.history,.info,.foot,.nav{display:none!important}
+.auth{display:block!important;margin:clamp(40px,12vh,100px) 0 24px;padding:24px;border-radius:18px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}
+.auth-tab{min-height:46px;border:1px solid #506b3d;border-radius:9px;background:#15241a;color:var(--white);font-weight:900}
+.auth-tab.active{background:var(--lime);color:#14200f}
+#login-view[hidden]{display:none!important}
+.login-submit{width:100%;margin-top:16px;min-height:48px}
+\n/* Minimal Aviator screen: show only the game and stake controls after account access is implemented. */
 body{min-height:100svh}
 .wrap{max-width:520px;padding:0 14px 18px}
 .top{justify-content:center}
 .top .brand{font-size:27px;letter-spacing:2px;color:var(--lime)}
-.intro,.wallet,.auth,.history,.info,.foot,.nav{display:none!important}
+.intro,.wallet,.history,.info,.foot,.nav{display:none!important}
 .panelhead{display:none!important}
 .panel{margin-top:18px}
 .arena{height:300px}
@@ -30,7 +39,11 @@ body{min-height:100svh}
 .msg{display:none!important}
 </style></head><body><div class="wrap"><header class="top"><div class="brand">AVIATOR</div></header>
 <section class="intro"><div class="eyebrow">CRASH ARENA · PRACTICE</div><h1>Beat the <span>crash.</span></h1><p>Watch the multiplier rise. Cash out before the round ends.</p></section>
-<section class="panel auth" id="phone-auth"><h2 class="welcome-title">WELCOME TO SUPERBET</h2><p class="welcome-copy">Create your player account to get started. Enter your Kenyan mobile number to verify your phone.</p><h2>PHONE VERIFICATION</h2><p>Kenya numbers only. Sandbox verification messages appear in the Africa’s Talking simulator.</p><label for="auth-phone">PHONE NUMBER (+254)</label><div class="authrow"><input id="auth-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+2547XXXXXXXX" maxlength="13"><button class="authbtn" id="otp-send">SEND OTP</button></div><label for="auth-code">SIX-DIGIT VERIFICATION CODE</label><div class="authrow"><input id="auth-code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="000000" maxlength="6"><button class="authbtn secondary" id="otp-verify">VERIFY</button></div><div class="authstatus" id="otp-status" aria-live="polite">Phone verification not yet completed.</div></section><section class="wallet"><div><small>VIRTUAL DEMO BALANCE</small><strong id="balance">KSh 10,000</strong></div><button class="credits" id="credits">+ Demo credits</button></section>
+<section class="panel auth" id="phone-auth">
+<h2 class="welcome-title">WELCOME TO SUPERBET</h2><p class="welcome-copy">Sign in or create a new player account to continue.</p>
+<div class="auth-tabs"><button type="button" class="auth-tab active" id="tab-register">NEW ACCOUNT</button><button type="button" class="auth-tab" id="tab-login">LOGIN</button></div>
+<div id="register-view"><h2>CREATE ACCOUNT</h2><p>Verify your Kenyan mobile number to begin registration.</p><p>Kenya numbers only. Sandbox verification messages appear in the Africa’s Talking simulator.</p><label for="auth-phone">PHONE NUMBER (+254)</label><div class="authrow"><input id="auth-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+2547XXXXXXXX" maxlength="13"><button class="authbtn" id="otp-send">SEND OTP</button></div><label for="auth-code">SIX-DIGIT VERIFICATION CODE</label><div class="authrow"><input id="auth-code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="000000" maxlength="6"><button class="authbtn secondary" id="otp-verify">VERIFY</button></div><div class="authstatus" id="otp-status" aria-live="polite">Phone verification not yet completed.</div></div>
+<div id="login-view" hidden><h2>PLAYER LOGIN</h2><label for="login-phone">PHONE NUMBER (+254)</label><input id="login-phone" type="tel" inputmode="tel" placeholder="+2547XXXXXXXX" maxlength="13"><label for="login-password">PASSWORD</label><input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password"><button type="button" class="authbtn login-submit" id="login-submit">LOGIN</button><div class="authstatus" id="login-status" aria-live="polite">Login will be enabled when secure account authentication is connected.</div></div></section><section class="wallet"><div><small>VIRTUAL DEMO BALANCE</small><strong id="balance">KSh 10,000</strong></div><button class="credits" id="credits">+ Demo credits</button></section>
 <section class="panel"><div class="panelhead"><span>AVIATOR</span><span class="live" id="state">● READY</span></div><div class="arena"><svg class="graph" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#8edc55"/><stop offset="1" stop-color="#e0ff9b"/></linearGradient></defs><polyline id="line" points="0,86 100,86" fill="none" stroke="url(#g)" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg><div class="readout"><small id="caption">NEXT ROUND</small><span class="mult" id="mult">1.00x</span><p id="sub">Ready when you are</p></div></div><div class="controls"><div class="stakebox"><label for="stake">STAKE</label><div class="stakeinput"><span>KSh</span><input id="stake" type="number" min="1" max="10000" step="1" value="100"></div></div><button class="play" id="play">PLAY</button></div><div class="msg" id="msg">Demo credits have no cash value. Try a practice round.</div></section>
 <section class="panel history"><h2>RECENT ROUNDS</h2><div class="chips" id="history"><span class="chip">2.41x</span><span class="chip">1.18x</span><span class="chip">4.76x</span><span class="chip">1.63x</span><span class="chip">3.12x</span></div></section>
 <section class="info"><h2>97% THEORETICAL RTP · 3% HOUSE EDGE</h2><p>Across a very large number of demo rounds, the theoretical return is 97% of virtual stakes. This is a long-run mathematical average, not a promise that any player or session will win.</p><p>Approximate chance the crash point reaches 2x: 48.5%; 5x: 19.4%; 10x: 9.7%. Actual outcomes vary randomly.</p></section><section class="info"><h2>HOW TO PLAY</h2><p>1. Choose a virtual stake from your demo balance.</p><p>2. Start a round and watch the multiplier climb.</p><p>3. Press CASH OUT before the simulated crash to collect demo winnings. If the round crashes first, the demo stake is lost.</p></section>
@@ -42,7 +55,12 @@ const $=id=>document.getElementById(id);
 let balance=10000,phase='ready',mult=1,stake=100,activeBet=false,roundId=null,lastRound=null,poll=null;
 const fmt=n=>Number(n||0).toLocaleString('en-KE',{maximumFractionDigits:2});
 async function api(path,body){const r=await fetch(API+path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{});const d=await r.json();if(!r.ok)throw new Error(d.error||'Game service unavailable');return d;}
-function setMessage(s){$('msg').textContent=s;}\nconst otpStatus=$('otp-status');
+function setMessage(s){$('msg').textContent=s;}\nconst otpStatus=$('otp-status');\n
+const regTab=$('tab-register'),loginTab=$('tab-login');
+regTab.addEventListener('click',()=>{regTab.classList.add('active');loginTab.classList.remove('active');$('register-view').hidden=false;$('login-view').hidden=true;});
+loginTab.addEventListener('click',()=>{loginTab.classList.add('active');regTab.classList.remove('active');$('register-view').hidden=true;$('login-view').hidden=false;});
+$('login-submit').addEventListener('click',()=>{$('login-status').textContent='Secure player login is not connected yet. Your password has not been sent or saved.';});
+
 function cleanPhone(){return $('auth-phone').value.trim().replace(/[\\s()-]/g,'');}
 $('otp-send').addEventListener('click',async()=>{const phone=cleanPhone();if(!/^\\+254[17]\\d{8}$/.test(phone)){otpStatus.textContent='Enter a valid Kenyan mobile number, e.g. +254712345678.';return;}const btn=$('otp-send');btn.disabled=true;otpStatus.textContent='Requesting test code…';try{const d=await api('/api/otp/request',{phone});otpStatus.textContent=d.message||'OTP request accepted. Check the simulator inbox.';}catch(e){otpStatus.textContent=e.message;}finally{btn.disabled=false;}});
 $('otp-verify').addEventListener('click',async()=>{const phone=cleanPhone(),code=$('auth-code').value.trim();if(!/^\\+254[17]\\d{8}$/.test(phone)||!/^\\d{6}$/.test(code)){otpStatus.textContent='Enter a valid +254 phone number and six-digit code.';return;}const btn=$('otp-verify');btn.disabled=true;otpStatus.textContent='Checking code…';try{const d=await api('/api/otp/verify',{phone,code});otpStatus.textContent=d.verified?'Phone verified successfully for this test. Password registration is the next step.':'Verification could not be completed.';}catch(e){otpStatus.textContent=e.message;}finally{btn.disabled=false;}});
