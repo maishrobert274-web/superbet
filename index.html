@@ -187,7 +187,8 @@ body.account-view .bottom-tabs{display:flex!important}
 .pay-detail strong{color:#c5f77b;overflow-wrap:anywhere;text-align:right}
 .account-warning{background:#38270c;border:1px solid #a87418;border-radius:10px;padding:10px;color:#ffe0a1!important}
 .account-view .bottom-tabs span:last-child{color:#c5f77b;font-weight:900}
-.auto-toggle{border:1px solid #4c6b3f;background:#182319;color:#c5f77b;border-radius:18px;padding:5px 8px;font-size:9px;font-weight:900}.auto-toggle.on{background:#1d7b0b;color:#fff;border-color:#68d34c}.auto-cash{display:flex;align-items:center;gap:5px;margin-top:5px;color:#aeb0b4;font-size:10px}.auto-cash input{width:54px;height:25px;background:#111214;border:1px solid #35373b;border-radius:7px;color:#fff;padding:2px 5px;font-size:11px}.bet-state{font-size:9px;color:#c5f77b;min-height:12px;margin-top:4px}\n</style></head><body><div class="wrap"><header class="top"><div class="brand">SUPERBET</div><span style="color:#9da3aa">‹ &nbsp; Crash</span></header><div class="walletbar"><strong id="balance-top">10,000.00</strong><span>KES</span><span class="menu-dot">☰</span></div>
+.auto-toggle{border:1px solid #4c6b3f;background:#182319;color:#c5f77b;border-radius:18px;padding:5px 8px;font-size:9px;font-weight:900}.auto-toggle.on{background:#1d7b0b;color:#fff;border-color:#68d34c}.auto-cash{display:flex;align-items:center;gap:5px;margin-top:5px;color:#aeb0b4;font-size:10px}.auto-cash input{width:54px;height:25px;background:#111214;border:1px solid #35373b;border-radius:7px;color:#fff;padding:2px 5px;font-size:11px} .bet-state{font-size:9px;color:#c5f77b;min-height:12px;margin-top:4px}
+</style></head><body><div class="wrap"><header class="top"><div class="brand">SUPERBET</div><span style="color:#9da3aa">‹ &nbsp; Crash</span></header><div class="walletbar"><strong id="balance-top">10,000.00</strong><span>KES</span><span class="menu-dot">☰</span></div>
 <div class="mode-switch" id="mode-switch" aria-label="Choose game mode">
 <button type="button" class="mode-option selected" id="mode-demo">DEMO</button>
 <button type="button" class="mode-option" id="mode-real">REAL</button>
@@ -239,7 +240,8 @@ const PLAYER='demo-player';
 
 function authHeaders(){const t=sessionStorage.getItem('superbet_session');return t?{authorization:'Bearer '+t}:{ };}
 function enterGame(){document.body.classList.add('logged-in');}
-let balance=10000,phase='ready',mult=1,activeBet=false,roundId=null,lastRound=null,poll=null;\nconst slots=[{id:1,input:'stake',autoInput:'auto1',button:'play',state:'betstate1',autoBet:false,pending:false,lastAutoRound:null,autoCount:0,bet:null},{id:2,input:'stake2',autoInput:'auto2',button:'play2',state:'betstate2',autoBet:false,pending:false,lastAutoRound:null,autoCount:0,bet:null}];
+let balance=10000,phase='ready',mult=1,activeBet=false,roundId=null,lastRound=null,poll=null;
+const slots=[{id:1,input:'stake',autoInput:'auto1',button:'play',state:'betstate1',autoBet:false,pending:false,lastAutoRound:null,autoCount:0,bet:null},{id:2,input:'stake2',autoInput:'auto2',button:'play2',state:'betstate2',autoBet:false,pending:false,lastAutoRound:null,autoCount:0,bet:null}];
 let gameMode='demo';
 function setGameMode(mode){
  gameMode=mode;
