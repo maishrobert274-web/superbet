@@ -136,6 +136,44 @@ body.logged-in .auth{display:none!important}
 body:not(.logged-in) .mode-switch,body:not(.logged-in) .real-notice{display:none!important}
 body.real-mode .mode-option#mode-real{background:#b87908;color:#fff}
 body.real-mode #mode-demo{background:transparent;color:#b8bbc0}
+
+/* One-screen mobile game layout: fit the complete player screen to the device viewport. */
+@media(max-width:600px){
+ html,body{height:100%;min-height:0!important;overflow:hidden!important}
+ body.logged-in .wrap{height:100svh!important;min-height:0!important;max-height:100svh!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;gap:0!important;padding:0 7px env(safe-area-inset-bottom)!important}
+ body.logged-in .top{height:38px!important;min-height:38px!important;flex:0 0 38px!important}
+ body.logged-in .walletbar{height:34px!important;min-height:34px!important;flex:0 0 34px!important;margin:2px 0 0!important;padding:4px 10px!important}
+ body.logged-in .walletbar strong{font-size:16px!important}
+ body.logged-in .mode-switch{height:30px!important;min-height:30px!important;flex:0 0 30px!important;margin:3px 0!important;padding:2px!important}
+ body.logged-in .mode-option{min-height:24px!important;font-size:11px!important}
+ body.logged-in .real-notice{flex:0 0 auto!important;margin:2px 0!important;padding:4px 7px!important;font-size:9px!important;line-height:1.15!important}
+ body.logged-in .recent-strip{height:25px!important;min-height:25px!important;flex:0 0 25px!important;padding:0 8px!important;font-size:10px!important}
+ body.logged-in .game-panel{flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+ body.logged-in .arena{height:auto!important;min-height:105px!important;max-height:none!important;flex:1 1 auto!important;border-radius:0 0 15px 15px!important}
+ body.logged-in .readout{margin:0!important}
+ body.logged-in .mult{font-size:clamp(42px,11vw,68px)!important}
+ body.logged-in .controls{flex:0 0 auto!important;display:flex!important;flex-direction:column!important;gap:5px!important;padding:5px 0 0!important}
+ body.logged-in .bet-card{min-height:0!important;padding:6px!important;gap:6px!important;border-radius:13px!important}
+ body.logged-in .bet-switch{height:24px!important;margin-bottom:3px!important;font-size:10px!important}
+ body.logged-in .bet-switch b{padding:3px 10px!important}
+ body.logged-in .stakeinput{height:29px!important}
+ body.logged-in .stakeinput input{font-size:13px!important}
+ body.logged-in .bet-adjust{margin-top:3px!important;gap:3px!important}
+ body.logged-in .bet-adjust button{height:20px!important;font-size:10px!important}
+ body.logged-in .play{height:64px!important;min-height:64px!important;font-size:17px!important;border-radius:10px!important}
+ body.logged-in .history{flex:0 0 auto!important;margin:4px 0 0!important;padding:5px!important;border-radius:10px!important}
+ body.logged-in .history-tabs{padding:3px!important;font-size:9px!important}
+ body.logged-in .history-tabs b{padding:3px 10px!important}
+ body.logged-in .history .chips{display:none!important}
+ body.logged-in .bottom-tabs{height:30px!important;min-height:30px!important;flex:0 0 30px!important;margin:3px 0 0!important;padding:5px 2px!important;font-size:9px!important}
+}
+@media(max-height:680px) and (max-width:600px){
+ body.logged-in .top{height:32px!important;min-height:32px!important;flex-basis:32px!important}
+ body.logged-in .arena{min-height:78px!important}
+ body.logged-in .play{height:52px!important;min-height:52px!important}
+ body.logged-in .history{display:none!important}
+ body.logged-in .bottom-tabs{height:25px!important;min-height:25px!important;flex-basis:25px!important}
+}
 </style></head><body><div class="wrap"><header class="top"><div class="brand">SUPERBET</div><span style="color:#9da3aa">‹ &nbsp; Crash</span></header><div class="walletbar"><strong id="balance-top">10,000.00</strong><span>KES</span><span class="menu-dot">☰</span></div>
 <div class="mode-switch" id="mode-switch" aria-label="Choose game mode">
 <button type="button" class="mode-option selected" id="mode-demo">DEMO</button>
