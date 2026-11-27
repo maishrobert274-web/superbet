@@ -222,6 +222,7 @@ body.account-view .bottom-tabs{display:flex!important}
 </section><footer class="foot">18+ only · Demo game · Virtual credits have no cash value<br>SUPERBET PREVIEW · Not connected to real-money wagering</footer></div><div class="bottom-tabs"><span id="tab-home">⌂ Home</span><b id="tab-crash">◉ Crash</b><span id="tab-history">◷ History</span><span id="tab-account">♙ Account</span></div>
 <script>
 const API='https://superbet-game-api.maishrobert274.workers.dev';
+const $=id=>document.getElementById(id);
 
 function showAccount(){
  document.body.classList.add('account-view');
@@ -238,7 +239,6 @@ const PLAYER='demo-player';
 
 function authHeaders(){const t=sessionStorage.getItem('superbet_session');return t?{authorization:'Bearer '+t}:{ };}
 function enterGame(){document.body.classList.add('logged-in');}
-const $=id=>document.getElementById(id);
 let balance=10000,phase='ready',mult=1,stake=100,activeBet=false,roundId=null,lastRound=null,poll=null;
 let gameMode='demo';
 function setGameMode(mode){
