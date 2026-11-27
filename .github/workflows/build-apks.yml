@@ -1,0 +1,96 @@
+name: Build SUPERBET Android APKs
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/build-apks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.label }} APK
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: Player
+            app_name: SUPERBET Player
+            app_id: ke.superbet.player
+            app_url: https://superbet.maishrobert274.workers.dev
+            artifact: superbet-player-apk
+          - label: Manager
+            app_name: SUPERBET Manager
+            app_id: ke.superbet.manager
+            app_url: https://superbet-manager.maishrobert274.workers.dev
+            artifact: superbet-manager-apk
+
+    steps:
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Create Android wrapper
+        env:
+          APP_NAME: ${{ matrix.app_name }}
+          APP_ID: ${{ matrix.app_id }}
+          APP_URL: ${{ matrix.app_url }}
+        run: |
+          mkdir -p app/www
+          cat > app/package.json <<'EOF'
+          {
+            "name": "superbet-android-wrapper",
+            "version": "1.0.0",
+            "private": true,
+            "dependencies": {
+              "@capacitor/android": "^7.4.3",
+              "@capacitor/core": "^7.4.3"
+            },
+            "devDependencies": {
+              "@capacitor/cli": "^7.4.3"
+            }
+          }
+          EOF
+          cat > app/capacitor.config.json <<EOF
+          {
+            "appId": "${APP_ID}",
+            "appName": "${APP_NAME}",
+            "webDir": "www",
+            "server": {
+              "url": "${APP_URL}",
+              "cleartext": false
+            }
+          }
+          EOF
+          cat > app/www/index.html <<'EOF'
+          <!doctype html>
+          <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#090d18"><title>SUPERBET</title></head>
+          <body style="margin:0;background:#090d18;color:white;font:16px Arial,sans-serif"><p style="padding:24px">Opening SUPERBET…</p><script>location.replace(location.href.includes('capacitor://') ? 'APP_URL_PLACEHOLDER' : 'APP_URL_PLACEHOLDER');</script></body></html>
+          EOF
+          sed -i "s|APP_URL_PLACEHOLDER|${APP_URL}|g" app/www/index.html
+          cd app
+          npm install
+          npx cap add android
+          npx cap sync android
+
+      - name: Build debug APK
+        working-directory: app/android
+        run: ./gradlew assembleDebug
+
+      - name: Publish APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: app/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
