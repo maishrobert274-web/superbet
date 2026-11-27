@@ -127,7 +127,21 @@ body.logged-in .auth{display:none!important}
  .history .chips{display:none!important}
  .bottom-tabs{padding:6px 4px!important}
 }
-</style></head><body><div class="wrap"><header class="top"><div class="brand">SUPERBET</div><span style="color:#9da3aa">‹ &nbsp; Crash</span></header><div class="walletbar"><strong id="balance-top">10,000.00</strong><span>KES</span><span class="menu-dot">☰</span></div><div class="recent-strip" id="recent-strip"><span>1.77x</span><span>1.16x</span><span class="hot">6.27x</span><span>1.91x</span><span>1.14x</span><span>1.30x</span><span>1.50x</span></div>
+
+.mode-switch{display:flex;gap:6px;background:#202124;border:1px solid #34363a;border-radius:14px;padding:5px;margin:7px 0}
+.mode-option{flex:1;min-height:36px;border:0;border-radius:10px;background:transparent;color:#b8bbc0;font-weight:900;letter-spacing:1px}
+.mode-option.selected{background:#20ad05;color:#fff}
+.real-notice{background:#38270c;border:1px solid #a87418;color:#ffe0a1;border-radius:10px;padding:9px 11px;margin:6px 0;font-size:11px;line-height:1.4}
+.real-notice[hidden]{display:none!important}
+body:not(.logged-in) .mode-switch,body:not(.logged-in) .real-notice{display:none!important}
+body.real-mode .mode-option#mode-real{background:#b87908;color:#fff}
+body.real-mode #mode-demo{background:transparent;color:#b8bbc0}
+</style></head><body><div class="wrap"><header class="top"><div class="brand">SUPERBET</div><span style="color:#9da3aa">‹ &nbsp; Crash</span></header><div class="walletbar"><strong id="balance-top">10,000.00</strong><span>KES</span><span class="menu-dot">☰</span></div>
+<div class="mode-switch" id="mode-switch" aria-label="Choose game mode">
+<button type="button" class="mode-option selected" id="mode-demo">DEMO</button>
+<button type="button" class="mode-option" id="mode-real">REAL</button>
+</div>
+<div class="real-notice" id="real-notice" hidden>REAL MONEY MODE — NOT YET ACTIVE. Deposits, withdrawals and real-money betting are disabled until payment, licensing and compliance checks are completed.</div><div class="recent-strip" id="recent-strip"><span>1.77x</span><span>1.16x</span><span class="hot">6.27x</span><span>1.91x</span><span>1.14x</span><span>1.30x</span><span>1.50x</span></div>
 <section class="intro"><div class="eyebrow">CRASH ARENA · PRACTICE</div><h1>Beat the <span>crash.</span></h1><p>Watch the multiplier rise. Cash out before the round ends.</p></section>
 <section class="panel auth" id="phone-auth">
 <h2 class="welcome-title">WELCOME TO SUPERBET</h2><p class="welcome-copy">Sign in or create a new player account to continue.</p>
@@ -149,6 +163,29 @@ function authHeaders(){const t=sessionStorage.getItem('superbet_session');return
 function enterGame(){document.body.classList.add('logged-in');}
 const $=id=>document.getElementById(id);
 let balance=10000,phase='ready',mult=1,stake=100,activeBet=false,roundId=null,lastRound=null,poll=null;
+let gameMode='demo';
+function setGameMode(mode){
+ gameMode=mode;
+ document.body.classList.toggle('real-mode',mode==='real');
+ $('mode-demo').classList.toggle('selected',mode==='demo');
+ $('mode-real').classList.toggle('selected',mode==='real');
+ $('real-notice').hidden=mode!=='real';
+ $('credits').disabled=mode==='real';
+ $('credits').style.opacity=mode==='real'?'.45':'1';
+ $('play').disabled=mode==='real';
+ $('play2').disabled=mode==='real';
+ if(mode==='real'){
+  $('sub').textContent='Real-money play is not active yet';
+  $('play').textContent='REAL MODE LOCKED';
+  $('play2').textContent='REAL MODE LOCKED';
+ }else{
+  $('sub').textContent='Demo mode — virtual credits only';
+  sync();
+ }
+}
+$('mode-demo').addEventListener('click',()=>setGameMode('demo'));
+$('mode-real').addEventListener('click',()=>setGameMode('real'));
+
 const fmt=n=>Number(n||0).toLocaleString('en-KE',{maximumFractionDigits:2});
 async function api(path,body){const headers={'content-type':'application/json',...authHeaders()};const r=await fetch(API+path,body?{method:'POST',headers,body:JSON.stringify(body)}:{headers});const d=await r.json();if(!r.ok)throw new Error(d.error||'Game service unavailable');return d;}
 function setMessage(s){$('msg').textContent=s;}
@@ -184,6 +221,7 @@ async function sync(){
  }catch(e){$('state').textContent='● RECONNECTING';setMessage(e.message+' — retrying automatically.');}
 }
 async function start(){
+ if(gameMode!=='demo'){setMessage('Real-money betting is not active. Switch to Demo to play with virtual credits.');return;}
  $('play').disabled=true;
  try{
   if(phase==='running'&&activeBet){
