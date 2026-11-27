@@ -141,7 +141,7 @@ body.real-mode #mode-demo{background:transparent;color:#b8bbc0}
 <button type="button" class="mode-option selected" id="mode-demo">DEMO</button>
 <button type="button" class="mode-option" id="mode-real">REAL</button>
 </div>
-<div class="real-notice" id="real-notice" hidden>REAL MONEY MODE — NOT YET ACTIVE. Deposits, withdrawals and real-money betting are disabled until payment, licensing and compliance checks are completed.</div><div class="recent-strip" id="recent-strip"><span>1.77x</span><span>1.16x</span><span class="hot">6.27x</span><span>1.91x</span><span>1.14x</span><span>1.30x</span><span>1.50x</span></div>
+<div class="real-notice" id="real-notice" hidden>Real-money mode selected. The real wallet and settlement service must be connected before real stakes can be accepted.</div><div class="recent-strip" id="recent-strip"><span>1.77x</span><span>1.16x</span><span class="hot">6.27x</span><span>1.91x</span><span>1.14x</span><span>1.30x</span><span>1.50x</span></div>
 <section class="intro"><div class="eyebrow">CRASH ARENA · PRACTICE</div><h1>Beat the <span>crash.</span></h1><p>Watch the multiplier rise. Cash out before the round ends.</p></section>
 <section class="panel auth" id="phone-auth">
 <h2 class="welcome-title">WELCOME TO SUPERBET</h2><p class="welcome-copy">Sign in or create a new player account to continue.</p>
@@ -175,7 +175,7 @@ function setGameMode(mode){
  $('play').disabled=mode==='real';
  $('play2').disabled=mode==='real';
  if(mode==='real'){
-  $('sub').textContent='Real-money play is not active yet';
+  $('sub').textContent='Real mode selected · real wallet connection pending';
   $('play').textContent='REAL MODE LOCKED';
   $('play2').textContent='REAL MODE LOCKED';
  }else{
