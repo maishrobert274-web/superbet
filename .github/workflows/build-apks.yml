@@ -1,4 +1,5 @@
 name: Build SUPERBET Android APKs
+# Rebuild wrappers for the latest published player and manager apps.
 
 on:
   workflow_dispatch:
