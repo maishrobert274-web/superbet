@@ -389,7 +389,7 @@ function drawFlight(value){const v=Math.max(1,Number(value)||1),endX=Math.min(10
 function draw(){
  $('mult').classList.toggle('crashed',phase==='crashed');
  $('mult').classList.toggle('waiting',slots.some(x=>x.pendingBet)|| (phase==='ready'&&slots.some(x=>x.bet&&x.bet.status==='active')));
- $('balance').textContent='KSh '+fmt(balance);$('balance-top').textContent=fmt(balance);
+ $('balance-top').textContent=fmt(balance);
  $('mult').textContent=mult.toFixed(2)+'x';
  for(const slot of slots){
   const bet=slot.bet,button=$(slot.button);
