@@ -348,7 +348,7 @@ function draw(){ $('mult').classList.toggle('crashed',phase==='crashed');$('mult
   balance=s.balance;renderHistory(s.history);roundId=r.roundId;
   for(const slot of slots){slot.bet=(s.bets||[]).find(b=>b.round_id===r.roundId&&Number(b.slot||1)===slot.id)||null;}
   activeBet=slots.some(x=>x.bet&&x.bet.status==='active');
-  if(r.status==='betting'){phase='ready';roundStartsAt=0;mult=1;$('state').textContent='● BETTING OPEN';$('caption').textContent='NEXT ROUND';$('sub').textContent='Place one or two bets';}
+  if(r.status==='betting'){phase='ready';roundStartsAt=Number(r.bettingClosesAt||r.startsAt||0);mult=1;const takeoff=Math.max(0,Math.ceil((roundStartsAt-Date.now())/1000));$('state').textContent='● BETTING OPEN';$('caption').textContent=takeoff>0?'TAKE OFF IN '+takeoff:'TAKE OFF!';$('sub').textContent='Place or cancel your bets';}
   else if(r.status==='paused'){phase='paused';roundStartsAt=0;mult=1;$('state').textContent='● PAUSED';$('caption').textContent='GAME PAUSED';$('sub').textContent='The operator has paused new rounds.';}
   else if(r.status==='running'){phase='running';roundStartsAt=Number(r.startsAt||Date.now());mult=Number(r.multiplier||1);$('state').textContent='● ROUND LIVE';$('caption').textContent='CURRENT MULTIPLIER';$('sub').textContent='Cash out each bet separately';}
   else{phase='crashed';roundStartsAt=0;mult=Number(r.crashMultiplier||r.multiplier||1);$('state').textContent='● CRASHED';$('caption').textContent='ROUND CRASHED';$('sub').textContent='Crashed at '+mult.toFixed(2)+'x';}
