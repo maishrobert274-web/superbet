@@ -247,6 +247,7 @@ function cleanPhone(){const field=$('auth-phone');if(!field.value.startsWith('+2
 function renderHistory(items){if(!Array.isArray(items))return;$('history').innerHTML=items.slice(0,8).map(x=>'<span class="chip">'+Number(x.crash_at||1).toFixed(2)+'x</span>').join('');$('recent-strip').innerHTML=items.slice(0,9).map(x=>'<span class="'+(Number(x.crash_at||1)>=5?'hot':'')+'">'+Number(x.crash_at||1).toFixed(2)+'x</span>').join('');}
 function drawFlight(value){const v=Math.max(1,Number(value)||1),endX=Math.min(100,Math.max(2,Math.log(v)/Math.log(1.06)/40*100)),pts=[];for(let x=0;x<=endX;x+=2){const progress=x/Math.max(1,endX),y=86-Math.pow(progress,1.45)*Math.min(76,Math.max(5,(v-1)*5));pts.push(x.toFixed(1)+','+y.toFixed(1));}pts.push(endX.toFixed(1)+','+(86-Math.min(76,Math.max(5,(v-1)*5))).toFixed(1));$('line').setAttribute('points',pts.join(' '));}
 function draw(){ $('balance').textContent='KSh '+fmt(balance);$('balance-top').textContent=fmt(balance);$('mult').textContent=mult.toFixed(2)+'x';for(const s of slots){const bet=s.bet,button=$(s.button);if(bet&&bet.status==='active'){button.textContent=phase==='running'?'CASH OUT\\nKSh '+fmt(Number(bet.stake)*mult):phase==='crashed'?'ROUND LOST':'BET ACTIVE';button.classList.toggle('cash',phase==='running');button.disabled=phase!=='running';}else{button.classList.remove('cash');button.disabled=phase!=='ready';button.textContent=phase==='running'?'ROUND LIVE':phase==='crashed'?'NEXT ROUND':phase==='paused'?'PAUSED':'Bet\\n'+fmt(Number($(s.input).value||10))+' KES';}$(s.state).textContent=bet?(bet.status==='active'?'BET ACTIVE':bet.status==='cashed_out'?'CASHED OUT · '+Number(bet.cashout_multiplier||0).toFixed(2)+'x':bet.status.toUpperCase()):s.autoBet?'AUTO BET ARMED':'';}}async function sync(){
+ if(sync.busy)return;sync.busy=true;
  try{
   const [s,r]=await Promise.all([api('/api/state'),api('/api/round/current')]);
   balance=s.balance;renderHistory(s.history);roundId=r.roundId;
@@ -259,7 +260,7 @@ function draw(){ $('balance').textContent='KSh '+fmt(balance);$('balance-top').t
   if(phase==='running')drawFlight(mult);else $('line').setAttribute('points','0,86 100,86');
   draw();
   if(phase==='ready'){for(const slot of slots){if(slot.autoBet&&!slot.bet&&!slot.pending&&slot.lastAutoRound!==r.roundId&&slot.autoCount<10){slot.lastAutoRound=r.roundId;slot.autoCount++;placeBet(slot,true);}}}
- }catch(e){$('state').textContent='● RECONNECTING';setMessage(e.message+' — retrying automatically.');}
+ }catch(e){$('state').textContent='● RECONNECTING';setMessage(e.message+' — retrying automatically.');}finally{sync.busy=false;}
 }
 async function placeBet(slot,automatic=false){if(phase!=='ready'||slot.pending||slot.bet)return;slot.pending=true;try{const amount=Number($(slot.input).value||10),raw=$(slot.autoInput).value.trim(),autoCashout=raw?Number(raw):null;if(!Number.isFinite(amount)||amount<1||amount>10000||amount>balance)throw new Error('Enter a stake from KSh 1 to KSh 10,000 within your balance.');if(autoCashout!==null&&(!Number.isFinite(autoCashout)||autoCashout<1.01||autoCashout>1000))throw new Error('Auto cash-out must be from 1.01x to 1000x.');const out=await api('/api/bet',{amount,slot:slot.id,autoCashout});balance=out.balance;setMessage((automatic?'Auto-bet placed: ':'Bet placed: ')+'KSh '+fmt(amount)+' in slot '+slot.id+'.');await sync();}catch(e){setMessage(e.message);if(automatic){slot.autoBet=false;updateAutoButton(slot);}}finally{slot.pending=false;draw();}}
 async function start(slotId){const slot=slots[slotId-1];if(!slot)return;if(phase==='running'&&slot.bet&&slot.bet.status==='active'){try{const out=await api('/api/cashout',{slot:slot.id});balance=out.balance;setMessage('Bet '+slot.id+' cashed out at '+Number(out.multiplier).toFixed(2)+'x · game payout KSh '+fmt(out.payout));await sync();}catch(e){setMessage(e.message);}return;}if(phase!=='ready'){setMessage('Wait for the next betting window.');return;}await placeBet(slot,false);}
@@ -269,5 +270,5 @@ $('credits').addEventListener('click',async()=>{if(phase==='running'||activeBet)
 $('line').setAttribute('points','0,86 100,86');
 if(sessionStorage.getItem('superbet_session')){api('/api/me').then(()=>{enterGame();sync();}).catch(()=>{sessionStorage.removeItem('superbet_session');});}
 else{$('phone-auth').style.display='block';}
-poll=setInterval(()=>{if(document.body.classList.contains('logged-in'))sync();},1000);
+poll=setInterval(()=>{if(document.body.classList.contains('logged-in'))sync();},250);
 </script></body></html>
