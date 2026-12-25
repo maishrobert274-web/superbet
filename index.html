@@ -345,6 +345,15 @@ body.account-view .wrap{padding-bottom:75px!important}body.account-view .account
 /* Hide the Crash navigation item while the Account page is open. */
 body.account-view #tab-crash{display:none!important}
 body.account-view .bottom-tabs{justify-content:space-around!important}
+
+/* True page separation: Account is its own screen, not appended below Crash. */
+body.account-view .wrap> :not(.top):not(.account-page){display:none!important}
+body.account-view .account-page{display:block!important;min-height:calc(100svh - 125px);max-height:calc(100svh - 125px)!important;overflow-y:auto!important;margin:10px 0 78px!important}
+body.account-view .bottom-tabs{display:flex!important;position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:100!important}
+body.account-view #tab-crash{display:none!important}
+body.account-view #tab-account{color:#c5f77b!important;font-weight:900!important}
+body:not(.account-view) #tab-crash{color:#c5f77b!important;font-weight:900!important}
+body:not(.account-view) #tab-account{color:inherit}
 </style></head><body><div class="wrap"><header class="top"><div class="brand">SUPERBET</div><span style="color:#9da3aa">‹ &nbsp; Crash</span></header><div class="walletbar"><button class="credits" id="credits">Deposit</button><strong id="balance-top">10,000.00</strong><span>KES</span><span class="menu-dot">☰</span></div>
 <div class="recent-strip" id="recent-strip"><span>1.77x</span><span>1.16x</span><span class="hot">6.27x</span><span>1.91x</span><span>1.14x</span><span>1.30x</span><span>1.50x</span></div>
 
@@ -390,9 +399,11 @@ const $=id=>document.getElementById(id);
 function showAccount(){
  document.body.classList.add('account-view');
  const el=$('account-balance');if(el)el.textContent='KES '+fmt(balance);
+ window.scrollTo({top:0,behavior:'instant'});
 }
 function showGame(){
  document.body.classList.remove('account-view');
+ window.scrollTo({top:0,behavior:'instant'});
 }
 $('tab-account').addEventListener('click',showAccount);
 $('tab-crash').addEventListener('click',showGame);
