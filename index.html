@@ -333,6 +333,14 @@ body.account-view .bottom-tabs span:last-child{color:#5dd044!important}
 /* Remove items marked by the player: header labels, history filters, and Home/History tabs. */
 .top .brand,.top>span,.history-tabs,.bottom-tabs #tab-home,.bottom-tabs #tab-history{display:none!important}
 .top{justify-content:flex-end!important}
+
+/* Account page: mobile wallet layout based on the supplied reference. */
+.account-page{width:100%;max-height:calc(100svh - 108px)!important;overflow-y:auto!important;margin:8px 0 64px!important;padding:14px!important;border-radius:16px!important}
+.account-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.account-head h2{margin:0 0 3px!important;text-transform:none}.account-head p{margin:0!important}.account-balance{display:flex;flex-direction:column;align-items:flex-end;gap:3px}.account-balance small,.reward-card span{font-size:11px;color:#bfc5cc}.account-balance strong{font-size:16px;color:#fff}
+.account-rewards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}.reward-card{min-width:0;min-height:76px;padding:11px;background:#263442;border:1px solid #354454;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;gap:7px}.reward-card:first-child{grid-column:1/-1;min-height:54px;flex-direction:row;align-items:center}.reward-card strong{font-size:13px}.account-small{align-self:flex-start;border:0;border-radius:9px;padding:7px 13px;background:#e7f0d5;color:#29451a;font-weight:800}
+.account-payment{background:#263442;border:1px solid #354454;border-radius:14px;padding:13px;margin:10px 0}.account-payment h3{font-size:20px!important;color:#fff!important;letter-spacing:0!important;margin:0 0 4px!important}.account-payment p{margin:4px 0 10px!important;font-size:12px}.amount-control{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:7px;background:#151f2b;border-radius:10px;padding:7px;margin:9px 0}.amount-control button{height:38px;border:0;border-radius:8px;background:#273d50;color:#fff;font-size:22px;font-weight:800}.amount-control input{width:100%;min-width:0;height:38px;border:0;background:transparent;color:#fff;text-align:center;font-size:14px;font-weight:700}.amount-hint{font-size:11px!important;color:#bfc5cc!important}.quick-amounts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}.quick-amounts button{min-width:0;height:39px;border:0;border-radius:20px;background:#344f65;color:#fff;font-weight:900;font-size:12px}.mpesa-button{width:100%;min-height:46px;border:0;border-radius:10px;background:#4d790e;color:#fff;font-weight:900;font-size:14px}.mpesa-button.secondary{background:#e7f0d5;color:#29451a}.account-footnote{font-size:11px!important;color:#bfc5cc!important;padding:0 3px 10px}.account-warning{font-size:11px!important;line-height:1.45!important}
+body.account-view .wrap{padding-bottom:75px!important}body.account-view .account-page{display:block!important}
+@media(max-width:390px){.account-page{padding:10px!important}.account-payment{padding:11px}.account-balance strong{font-size:14px}.reward-card{padding:9px}}
 </style></head><body><div class="wrap"><header class="top"><div class="brand">SUPERBET</div><span style="color:#9da3aa">‹ &nbsp; Crash</span></header><div class="walletbar"><button class="credits" id="credits">Deposit</button><strong id="balance-top">10,000.00</strong><span>KES</span><span class="menu-dot">☰</span></div>
 <div class="recent-strip" id="recent-strip"><span>1.77x</span><span>1.16x</span><span class="hot">6.27x</span><span>1.91x</span><span>1.14x</span><span>1.30x</span><span>1.50x</span></div>
 
@@ -349,12 +357,27 @@ body.account-view .bottom-tabs span:last-child{color:#5dd044!important}
 <section class="info"><h2>97% THEORETICAL RTP · 3% HOUSE EDGE</h2><p>Across a very large number of rounds, the theoretical return is 97% of game-credit stakes. This is a long-run mathematical average, not a promise that any player or session will win.</p><p>Approximate chance the crash point reaches 2x: 48.5%; 5x: 19.4%; 10x: 9.7%. Actual outcomes vary randomly.</p></section><section class="info"><h2>HOW TO PLAY</h2><p>1. Choose a stake from your game balance.</p><p>2. Start a round and watch the multiplier climb.</p><p>3. Press CASH OUT before the crash to collect game-credit winnings. If the round crashes first, the stake is lost.</p></section>
 
 <section class="account-page" id="account-page">
- <h2>MY ACCOUNT</h2>
- <p>Your account and game activity are managed here.</p>
- <h3>PAYMENTS</h3>
- <p class="account-warning">Deposits and withdrawals are not available yet. Do not send money to any number or account claiming to be SUPERBET. Payment integration will be added later and announced here when it is ready.</p>
- <h3>GAME BALANCE</h3>
- <p>Game credits are for playing only. They are not cash and cannot currently be deposited or withdrawn.</p>
+ <div class="account-head"><div><h2>My Account</h2><p>Wallet, rewards and payment options</p></div><div class="account-balance"><small>Balance</small><strong id="account-balance">KES 10,000.00</strong></div></div>
+ <div class="account-rewards">
+  <div class="reward-card"><span>Bonus</span><strong>Coming soon</strong></div>
+  <div class="reward-card"><span>Freebets &amp; Promotions</span><button type="button" class="account-small" data-account-info="Promotions will appear here when available.">View all</button></div>
+  <div class="reward-card"><span>Jackpot Streaks</span><button type="button" class="account-small" data-account-info="Jackpot streak offers are not available yet.">View all</button></div>
+ </div>
+ <section class="account-payment">
+  <h3>Deposit</h3><p>Send money to your SUPERBET wallet using M-Pesa.</p>
+  <div class="amount-control"><button type="button" data-amount-step="deposit" data-step="-10">−</button><input id="deposit-amount" type="number" min="10" step="10" placeholder="Enter amount to deposit" inputmode="numeric"><button type="button" data-amount-step="deposit" data-step="10">+</button></div>
+  <p class="amount-hint">Minimum deposit: KES 10.</p>
+  <div class="quick-amounts"><button type="button" data-amount-set="deposit" data-value="100">+100</button><button type="button" data-amount-set="deposit" data-value="200">+200</button><button type="button" data-amount-set="deposit" data-value="500">+500</button><button type="button" data-amount-set="deposit" data-value="1000">+1000</button></div>
+  <button type="button" class="mpesa-button" id="account-deposit">Deposit with M-Pesa</button>
+ </section>
+ <section class="account-payment">
+  <h3>Withdrawals</h3><p>Request a withdrawal from your SUPERBET wallet.</p>
+  <div class="amount-control"><button type="button" data-amount-step="withdraw" data-step="-10">−</button><input id="withdraw-amount" type="number" min="50" max="300000" step="10" placeholder="Enter amount to withdraw" inputmode="numeric"><button type="button" data-amount-step="withdraw" data-step="10">+</button></div>
+  <p class="amount-hint">Minimum KES 50 · Maximum KES 300,000.</p>
+  <button type="button" class="mpesa-button secondary" id="account-withdraw">Withdraw with M-Pesa</button>
+ </section>
+ <p class="account-warning" id="account-payment-status">M-Pesa payments are not connected yet. These controls are a preview only. No money will be sent or credited.</p>
+ <p class="account-footnote">Game credits currently have no cash value. Deposits and withdrawals will only be enabled after secure payment integration is completed.</p>
 </section><footer class="foot">18+ only · Game credits have no cash value<br>SUPERBET · Payments are not enabled</footer></div><div class="bottom-tabs"><span id="tab-home">⌂ Home</span><b id="tab-crash">◉ Crash</b><span id="tab-history">◷ History</span><span id="tab-account">♙ Account</span></div>
 <script>
 const API='https://superbet-game-api.maishrobert274.workers.dev';
@@ -362,6 +385,7 @@ const $=id=>document.getElementById(id);
 
 function showAccount(){
  document.body.classList.add('account-view');
+ const el=$('account-balance');if(el)el.textContent='KES '+fmt(balance);
 }
 function showGame(){
  document.body.classList.remove('account-view');
@@ -415,7 +439,7 @@ async function sync(){
  if(sync.busy)return;sync.busy=true;
  try{
   const [s,r]=await Promise.all([api('/api/state'),api('/api/round/current')]);
-  balance=s.balance;renderHistory(s.history);roundId=r.roundId;
+  balance=s.balance;const accountBalance=$('account-balance');if(accountBalance)accountBalance.textContent='KES '+fmt(balance);renderHistory(s.history);roundId=r.roundId;
   for(const slot of slots){slot.bet=(s.bets||[]).find(b=>b.round_id===r.roundId&&Number(b.slot||1)===slot.id)||null;slot.pendingBet=(s.pendingBets||[]).find(b=>Number(b.slot||1)===slot.id)||null;}
   activeBet=slots.some(x=>x.bet&&x.bet.status==='active');
   if(r.status==='betting'){phase='ready';roundStartsAt=Number(r.bettingClosesAt||r.startsAt||0);mult=1;const takeoff=Math.max(0,Math.ceil((roundStartsAt-Date.now())/1000));$('state').textContent='● BETTING OPEN';$('caption').textContent=takeoff>0?'TAKE OFF IN '+takeoff:'TAKE OFF!';$('sub').textContent='Place or cancel your bets';}
@@ -431,6 +455,14 @@ async function placeBet(slot,automatic=false){if(!['ready','running','crashed'].
 async function start(slotId){const slot=slots[slotId-1];if(!slot||slot.pending)return;if(slot.pendingBet||(phase==='ready'&&slot.bet&&slot.bet.status==='active')){slot.pending=true;draw();try{const out=await api('/api/bet/cancel',{slot:slot.id});balance=out.balance;setMessage('Bet '+slot.id+' cancelled. KSh '+fmt(out.refund)+' returned to your balance.');await sync();}catch(e){setMessage(e.message);}finally{slot.pending=false;draw();}return;}if(phase==='running'&&slot.bet&&slot.bet.status==='active'){slot.pending=true;draw();try{const out=await api('/api/cashout',{slot:slot.id});balance=out.balance;setMessage('Bet '+slot.id+' cashed out at '+Number(out.multiplier).toFixed(2)+'x · game payout KSh '+fmt(out.payout));await sync();}catch(e){setMessage(e.message);}finally{slot.pending=false;draw();}return;}if(['ready','running','crashed'].includes(phase)){await placeBet(slot,false);return;}setMessage('The game is paused.');}
 $('play').addEventListener('click',()=>start(1));$('play2').addEventListener('click',()=>start(2));document.querySelectorAll('[data-auto-toggle]').forEach(b=>b.addEventListener('click',()=>{const slot=slots[Number(b.dataset.autoToggle)-1];slot.autoBet=!slot.autoBet;slot.autoCount=0;updateAutoButton(slot);if(slot.autoBet&&phase==='ready'&&!slot.bet)placeBet(slot,true);}));function updateAutoButton(slot){const b=document.querySelector('[data-auto-toggle="'+slot.id+'"]');b.classList.toggle('on',slot.autoBet);b.textContent=slot.autoBet?'AUTO BET ON · STOP':'AUTO BET OFF';}document.querySelectorAll('[data-target][data-delta]').forEach(b=>b.addEventListener('click',()=>{const i=$(b.dataset.target);i.value=Math.max(1,Math.min(10000,Number(i.value||10)+Number(b.dataset.delta)));draw();}));document.querySelectorAll('[data-target][data-set]').forEach(b=>b.addEventListener('click',()=>{$(b.dataset.target).value=b.dataset.set;draw();}));$('stake').addEventListener('input',draw);$('stake2').addEventListener('input',draw);
 $('credits').addEventListener('click',()=>{setMessage('Deposits are not connected yet. Please do not send money.');});
+// Account-page controls are a visual preview until a secure M-Pesa provider is connected.
+function accountPaymentNotice(message){const el=$('account-payment-status');if(el)el.textContent=message;}
+document.querySelectorAll('[data-amount-step]').forEach(b=>b.addEventListener('click',()=>{const kind=b.dataset.amountStep,input=$(kind==='deposit'?'deposit-amount':'withdraw-amount');const min=kind==='deposit'?10:50;input.value=Math.max(min,Number(input.value||min)+Number(b.dataset.step));}));
+document.querySelectorAll('[data-amount-set]').forEach(b=>b.addEventListener('click',()=>{$(b.dataset.amountSet==='deposit'?'deposit-amount':'withdraw-amount').value=b.dataset.value;}));
+document.querySelectorAll('[data-account-info]').forEach(b=>b.addEventListener('click',()=>accountPaymentNotice(b.dataset.accountInfo)));
+$('account-deposit').addEventListener('click',()=>{const amount=Number($('deposit-amount').value);if(!Number.isFinite(amount)||amount<10){accountPaymentNotice('Minimum deposit is KES 10.');return;}accountPaymentNotice('M-Pesa deposit is not connected yet. No payment prompt was sent and no balance was changed.');});
+$('account-withdraw').addEventListener('click',()=>{const amount=Number($('withdraw-amount').value);if(!Number.isFinite(amount)||amount<50||amount>300000){accountPaymentNotice('Enter a withdrawal amount from KES 50 to KES 300,000.');return;}accountPaymentNotice('M-Pesa withdrawals are not connected yet. No withdrawal request was submitted and no balance was changed.');});
+
 
 $('line').setAttribute('points','0,86 100,86');
 if(sessionStorage.getItem('superbet_session')){api('/api/me').then(()=>{enterGame();sync();}).catch(()=>{sessionStorage.removeItem('superbet_session');});}
